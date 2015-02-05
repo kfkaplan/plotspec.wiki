@@ -58,9 +58,9 @@ Class for viewing and analyzing 1D IGRINS spectra.  The class *makespec* will by
 
 * **methods**
 	* **subtract_continuum(show=False)** - Apply a running median to estimate the continuum then subtracts the continuum from the flux.  Set *show=True* to plot the flux before and after the continuum subtraction along with the continuum that is subtracted.
-	* **combine_orders(wave_pivot=default_wave_pivot)** - Stitches orders together into 
-	* **plot()**
-	* **plotlines()**
+	* **combine_orders(wave_pivot=default_wave_pivot)** - Stitches orders together into one long spectrum with variable name *combospec*.  User can set *wave_pivot* manually to shift where the cut is made in wavelength space of overlapping orders
+	* **plot()** - Make simple plot of 1D spectrum
+	* **plotlines(linelist, threshold=0.0, model='', rows=5):)** - More advanced plot of 1D spectrum.  Lines are labeled from the inputted *linelist*.  Setting *threshold* will make the plot only label lines above that fraction of the tallest line's flux.  If you would like to read in a separate model/synthetic spectrum for comparison to the IGRINS spectrum, set *model* to the path of a text file containing the model 
 * **variables**
 	* **n_orders**
 	* **orders**

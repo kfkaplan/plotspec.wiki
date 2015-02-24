@@ -20,7 +20,7 @@ let me know and I can add you to the github repository.
   * [Astropy] (http://www.astropy.org/) - For handeling fits files
   * [Pylab] (http://wiki.scipy.org/PyLab) - For plotting
   * [Scipy] (http://www.scipy.org/) - For interpolation
-  * [Bottleneck] (http://berkeleyanalytics.com/bottleneck/) - Set of fast numerical functions, greatly speeds up the code at various places
+  * [Bottleneck] (http://berkeleyanalytics.com/bottleneck/) - Not required, but highly reccomended.  Set of fast numerical functions, greatly speeds up the code at various places
   
 # Installing
 To install simply copy the code off of github and place it in your favorite directory.  Once the code has been copied to your computer

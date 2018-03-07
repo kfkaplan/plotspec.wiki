@@ -43,7 +43,23 @@ These are the python libraries that come with plotspec.  There are only a few.
 * **h2.py** - This library is designed to handle reading in line fluxes from molecular hydrogen (H2) rovibrational transitions, turning line fluxes into rovibrational level populations, analyzing, and plotting the results.  It is mainly designed for my own research but if you are interested in using it for your own IGRINS observations of H2, let me know and I can show you how to use it.
 
 
-# Classes and methods for scripting
+# Setting up a script
+Each script imports the plotspec.py library and the following variables
+
+from plotspec import * #Import plotspec library
+import h2 #Import H2 library, if needed
+
+#Data info
+save.name('IC 2003') #Name of science target, sets directory name for saving results
+date = 20151031 #Night of science observation
+frameno = 77 #Frame number of science observation
+stdno = 87 #Frame number of standard star 
+waveno = 78 #Frame to use for wavelength calibration
+ncapture_lines = lines('neutron_capture_species.dat', delta_v = 0.0)
+H2_lines = lines('h2_all.dat', delta_v=0.0) #Load specific H2 line list for M 1-11
+ohno = 85 #Sky difference frame if you want to try to subtract OH residuals
+B = 5.649 #B and V magnitudes of standard A0V star, used for reddening correction of the standard star
+V = 5.648
 
 The following classes and methods are for the user to create scripts for reading in, viewing, and analyzing the IGRINS 1D and 2D spectra.
 

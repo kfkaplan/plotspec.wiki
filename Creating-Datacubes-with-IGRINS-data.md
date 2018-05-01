@@ -111,12 +111,18 @@ After the orientation of the reference slit is set up, the rest of the slit posi
 
 For now we will focus on the first five columns of the input file, and discuss the other columns later.  Each slit in the slit-scan has a night and frame number which are specified in the 1st and 2nd columns.  Slits can be all from the same night, or from different nights, but they must all be taken on the same telescope since the plate scale for the datacube is fixed.  The third column specifies the PA of each slit.  The PA of the reference slit can be any angle but all other slits must be right angles to the PA of the reference slit.  This is due to the fact the datacube building code paints the slits into the cube in x,y spaxel space and does not do any interpolation.  The 4th and 5th columns store the x and y spaxel offset in arcseconds from the center of the reference slit. 
 
-In the demo example here, the IGRINS slit is 1 arcsec wide on the 2.7 m telescope at McDonald Observatory and each slit in the scan is directly next to the previous one.  The reference slit is at a PA of 135 degrees and is parallel to all the other slits, except one.  Most of the the other slits have a PA of 135 degrees, and are offset from the reference slit in the x direction by up to 3 arcseconds.  A single slit is rotated 90 degrees from the reference slit to a PA of 90 degrees and is centered at x,y = 0,0.  This perpendicular slit is for flux calibrating all the other slits in the scan to each other (the relative flux calibration process is discussed later).   The figures below show the geometry of the datacube specified in the demo: 
+In the demo example here, the IGRINS slit is 1 arcsec wide on the 2.7 m telescope at McDonald Observatory and each slit in the scan is directly next to the previous one.  The reference slit is at a PA of 135 degrees and is parallel to all the other slits, except one.  Most of the the other slits have a PA of 135 degrees, and are offset from the reference slit in the x direction by up to 3 arcseconds.  A single slit is rotated 90 degrees from the reference slit to a PA of 90 degrees and is centered at x,y = 0,0.  This perpendicular slit is for flux calibrating all the other slits in the scan to each other (the relative flux calibration process is discussed later).  The datacube building code will dynamically size the x,y pixel grid so all the slits in the scan fit on it.  The figures below show the geometry of the datacube specified in the demo: 
 
 <img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/slit_scan_cardinal_fixed.png"  width="40%">
 <img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/slit_scan_xy_fixed.png"  width="50%">
 
-The datacube building code will dynamically size the x,y pixel grid so all the slits in the scan fit on it.
+There is theoretically no limit to how many slits can be combined into one large datacube, beyond computing power and memory.  Larger cubes take longer to make and eat up large amounts of RAM.  The code is designed for functionality, and has not been been optimized for performance.  If you plan to construct large datacubes, a fast computer with plenty of RAM is highly recommended.
+
+***
+# Telluric Correction and Relative Flux Calibration With A0V Standard Stars
+
+
+
 
 ***
 # Datacube flux calibration

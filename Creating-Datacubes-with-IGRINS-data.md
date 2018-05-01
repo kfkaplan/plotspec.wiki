@@ -10,7 +10,7 @@ Using the datacube building code, IGRINS slit-scans of extended emission line ob
 ***
 # Install
 
-The datacube code relies on the plotspec.py python library which is designed to process 2D IGRINS emission line data.  Download the latest version of plotspec along with the datacube building demo from:
+The datacube code relies on the _plotspec.py_ python library which is designed to process 2D IGRINS emission line data.  Download the latest version of plotspec along with the datacube building demo from:
 https://github.com/kfkaplan/plotspec
 
 Plotspec and the datacube code are designed to run in python 2.7.  Anaconda (https://anaconda.org) is the recommended python environment.  Other python setups might work but people have had issues in the past with other setups.  
@@ -58,7 +58,7 @@ The datacube building code consists of the following files:
 * **datacube_demo.py**  
   Script for creating and processing the datacube.  It loads the datacube making library into memory, builds the datacube, and saves the output fits files specified by the user.
 * **make_datacube.py**  
-  Python datacube making library.  Imported by datacube_demo.py.  User sets important variables at top of the library.
+  Python datacube making library.  Imported by _datacube_demo.py_.  User sets important variables at top of the library.
 * **demo_datacube_input.dat**  
   Text input file specifying all the details for the individual IGRINS observations that make up the slit-scan that will be combined to create the datacube.
 * **plotspec.py**  
@@ -67,34 +67,59 @@ The datacube building code consists of the following files:
 ***
 # Datacube geometry
 
-The geometry of the datacube is the transformation between the xy spaxel coordinates of the datacube into angular coordinates on the sky.  It comes up in how you set up the positions for the multiple slits from the slit-scan and in the final astrometry calculated and stored in the FITS header.
+The geometry of the datacube is the transformation between the xy spaxel coordinates of the datacube to angular coordinates on the sky.  Knowing the geometry is important because it show how you must set up the positions for the slit-scan observations and sets the final astrometry calculated and stored in the FITS header.
 
-The datacube plate scale is calculated by dividing the IGRINS slit length in arcseconds by the number of vertical (y direction) pixels found in the 2D spectra outputted by the pipeline.  The IGRINS slit length depends on the telescope the instrument was on (14.8, 9.3, and 4.9 arcseconds on McDonald, DCT, or Gemini South respectively)  and is set near the top of make_datacube.py.  The code will automatically scale the slit width to match the slit length:
+The datacube plate scale is calculated by dividing the IGRINS slit length in arcseconds by the number of vertical (y direction) pixels found in the 2D spectra outputted by the pipeline.  The IGRINS slit length depends on the telescope the instrument was on (14.8, 9.3, and 4.9 arcseconds on McDonald, DCT, or Gemini South respectively)  and is set near the top of make_datacube.py.  The code will automatically scale the slit width  to match the slit length (a ratio of 1/15):
 ```
 length_of_slit_on_sky = 15.0 #Length of the slit on the sky, in arcseconds, depends on the telescope IGRINS was on, here it is set for McDonald
 ```
 
-The reference is is the geometric "zero point" for the datacube, and its information is set near the top of make_datacube.py:
+The reference slit is the geometric "zero point" for the datacube.   The center of the reference slit sets the 0,0 position for the x,y coordinates of the datacube which the positions of all other slits are specified relative to. The position angle (PA) of the reference slit sets the angle of the x,y grid for the datacube upon which all other slits in the scan are painted into.  The reference slit's information is set near the top of _make_datacube.py_:
 ```
 ra = 83.83205 #RA of center of reference slit pointing in decimal degrees
 dec = -5.42417 #Dec of center of reference slit pointing in decimal degrees
 reference_pointing_date = 20141125  #Night of pointing where the center of the slit is used to determine the RA and Dec. for the astrometry
 reference_pointing_frameno = 120  #Frame number of pointing where center of the slit is used to determine the RA and Dec for the astrometry
 ```
-The variables _reference_pointing_date_ and _reference_pointing_frameno_ refer to the night and frame number of the reference slit respectively.  The reference slit will be a frame listed in the input file.  The RA and Dec. refer to the right ascension and declination in J2000 coordinates (in decimal degrees) of the center of the reference slit.  The rest of the vital information for the reference slit (such as the PA) is stored in the input file datacube_demo_input.dat:
+The variables _reference_pointing_date_ and _reference_pointing_frameno_ refer to the night and frame number of the reference slit.  The reference slit will be a frame listed somewhere in the input file.  The RA and Dec. are the right ascension and declination in J2000 decimal degrees of the center of the reference slit.  The rest of the vital information for the reference slit is stored in the input file _datacube_demo_input.dat_:
 ```
+20141125	120	135.0	0.0	0.0	3.0	126	118	6.410	6.412	0.85	1.0	H2_demo.dat	8.0	-	1
+```
+The 1st and 2nd columns store the night and frame number of the reference slit, and should match the variables _reference_pointing_date_ and _reference_pointing_frameno_ set at the top of _make_datacube.py_.  The 3rd, 4th, and 5th columns store information about the geometry.  The 3rd column is the PA of the IGRINS slit on the sky, which is measured in degrees from the north rotated towards the east.  The top of the slit would be pointing north if the PA=0 degrees.  The default PA for the IGRINS slit is 90 degrees or east-west.  In the demo here, it is 45 degrees for the reference slit.  The 4th and 5th columns represent the shift in x and y from the center of the reference slit in units of arcseconds.  These shifts can be specified in fractions of an arcseconds, and the code will round to the nearest whole spaxel.  The demo above has the x and y shifts set to 0 since we are starting from the center of the reference slit. 
+
+The positive y direction always points towards the top of the long axis of the reference slit, and the positive x-direction always points to the right of the short axis of the reference slit from the perspective where the slit top is oriented upwards.  The orientation of the x,y axes depends on the PA of the reference slit.  This can be a bit confusing is illustrated in the following figures below.
+
+From the perspective that the cardinal directions on the sky are fixed, the orientation of the xy pixel coordinates depend on the PA of the reference slit as follows:
+
+<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/orientation_table_cardinal_fixed.png"  width="90%">
+
+From the perspective that the xy pixel coordinates of the datacube are fixed and the reference slit is centered at 0,0 with the slit top oriented upwards, the orientaiton of the cardinal directions on the sky depend on PA as follows:
+
+<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/orientation_table_xy_fixed.png"  width="90%">
+
+After the orientation of the reference slit is set up, the rest of the slit positions in the slit-scan are specified relative to the reference slit in the input file _datacube_demo_input.dat_:
+
+```
+20141125	120	135.0	0.0	0.0	3.0	126	118	6.410	6.412	0.85	1.0	H2_demo.dat	8.0	-	1
 20161230	85	45.0	0.0	0.0	7.0	99	99	5.515	5.500	1.0	0.0	H2_demo.dat	10.0	-	1
+20141125	119	135.0	-1.0	0.0	1.0	126	118	6.410	6.412	0.85	1.0	H2_demo.dat	8.0	-	1
+20141125	123	135.0	-2.0	0.0	1.0	126	118	6.410	6.412	0.85	1.0	H2_demo.dat	8.0	-	1
+20141125	121	135.0	1.0	0.0	1.0	126	118	6.410	6.412	0.85	1.0	H2_demo.dat	8.0	-	1
+20141125	125	135.0	2.0	0.0	1.0	126	118	6.410	6.412	0.85	1.0	H2_demo.dat	8.0	-	1
+20141125	133	135.0	3.0	0.0	1.0	126	118	6.410	6.412	0.85	1.0	H2_demo.dat	8.0	-	1
 ```
-Here, it is the 3rd, 4th, and 5th columns that matter for the geometry.  The first column is the position angle (PA) of the IGRINS slit, which is measured in degrees from the north rotated towards the east.  The default PA for the IGRINS slit is 90 degrees or east-west.  In the demo here, it is 45 degrees for the reference slit.  The 4th and 5th columns represent the shift in x and y from the center of the reference slit in units of arcseconds.  These shifts can be in fractions of an arcseconds, and the datacube building code will round to the nearest whole pixel.  The example above has the x and y shift set to 0 since we are starting from the center of the reference slit.  The x direction is always perpendicular to the reference slit and positive to the right of the slit from the perspective where the top of the slit is oriented up.  The y direction is always parallel to the reference slit and positive in the direction towards the top of the reference slit.  The orientation of the x,y axes depends on the PA of the reference slit.  This can be a bit confusing but is illustrated in the following figures:
 
+For now we will focus on the first five columns of the input file, and discuss the other columns later.  Each slit in the slit-scan has a night and frame number which are specified in the 1st and 2nd columns.  Slits can be all from the same night, or from different nights, but they must all be taken on the same telescope since the plate scale for the datacube is fixed.  The third column specifies the PA of each slit.  The PA of the reference slit can be any angle but all other slits must be right angles to the PA of the reference slit.  This is due to the fact the datacube building code paints the slits into the cube in x,y spaxel space and does not do any interpolation.  The 4th and 5th columns store the x and y spaxel offset in arcseconds from the center of the reference slit. 
 
- <img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/orientation_table_cardinal_fixed.png"  width="70%">
-<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/orientation_table_xy_fixed.png"  width="70%">
+In the demo example here, the IGRINS slit is 1 arcsec wide on the 2.7 m telescope at McDonald Observatory and each slit in the scan is directly next to the previous one.  The reference slit is at a PA of 135 degrees and is parallel to all the other slits, except one.  Most of the the other slits have a PA of 135 degrees, and are offset from the reference slit in the x direction by up to 3 arcseconds.  A single slit is rotated 90 degrees from the reference slit to a PA of 90 degrees and is centered at x,y = 0,0.  This perpendicular slit is for flux calibrating all the other slits in the scan to each other (the relative flux calibration process is discussed later).   The figures below show the geometry of the datacube specified in the demo: 
+
 <img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/slit_scan_cardinal_fixed.png"  width="40%">
 <img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/slit_scan_xy_fixed.png"  width="50%">
 
+The datacube building code will dynamically size the x,y pixel grid so all the slits in the scan fit on it.
+
 ***
-# Datacube flux calbiration
+# Datacube flux calibration
 
 ***
 # Set various parameters in make_datacube.py

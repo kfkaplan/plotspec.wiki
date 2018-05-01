@@ -5,7 +5,7 @@ Previous versions of this code have major issues which should be now addressed w
 ***
 # Introduction
 
-Using the datacube building code, multiple IGRINS pointings of extended emission line objects (i.e. nebulae) with slightly different positions can be combined into single flux calibrated 3D datacubes reminiscent of the channel maps frequently used in radio and sub-mm astronomy.
+Using the datacube building code, IGRINS observations of extended emission line objects (i.e. nebulae) with slightly different positions can be combined into single flux calibrated 3D datacubes reminiscent of the channel maps frequently used in radio and sub-mm astronomy.
 
 ***
 # Install
@@ -13,7 +13,7 @@ Using the datacube building code, multiple IGRINS pointings of extended emission
 The datacube code relies on the plotspec.py python library for processing IGRINS emission line data.  Download the latest version of the code and datacube building demo from:
 https://github.com/kfkaplan/plotspec
 
-Plotspec and the datacube code are designed to run in python 2.7.  It is recommended that you run the code in an anaconda python environment.  Other python setups might work but people have had issues in the past using something besides anaconda.  
+Plotspec and the datacube code are designed to run in python 2.7.  It is recommended that you run the code in an Anaconda python environment.  Other python setups might work but people have had issues in the past with other python environments.  
 
 The code requires following python library dependencies:
 * astropy (usually comes with anaconda)
@@ -53,19 +53,41 @@ cosmic_s2n_min = 2.5 #Minimum S/N needed to flag a pixel as a cosmic ray
 ***
 # Parts of the datacube building code
 
-The datacube building code consists of the following parts, here following the naming of the parts of the demo.
+The datacube building code consists of the following files:
 
 * **datacube_demo.py**  
-  Script for creating and processing a datacube.  It loads the datacube making library into memory, creates the datacube, and is where the user specifies the various fits files to save.
+  Script for creating and processing a datacube.  It loads the datacube making library into memory, builds the datacube, and is where the user specifies what fits files to save.
 * **make_datacube.py**  
   Python datacube making library.  Imported by datacube_demo.py.  User sets important variables at top of library.
 * **demo_datacube_input.dat**  
-  Text input file specifying all the details for the IGRINS pointings that will be used to construct the datacube.
+  Text input file specifying all the details for the IGRINS observation slits that will be used to construct the datacube.
 * **plotspec.py**  
   Python library imported by make_datacube.py that has the various classes and definitions used to analyze 2D  IGRINS data.
 
 ***
 # Datacube geometry
+
+The geometry is vitally important to understand in order to properly construct the datacube. The geometry determines how to combine the IGRINS slits into the cube, and ensures correct FITS header astrometry.
+
+The datacube plate scale is calculated by dividing the IGRINS slit length in arcseconds by the number of vertical (y direction) pixels found in the 2D spectra outputted by the pipeline.  The IGRINS slit length depends on the telescope the instrument was on, and is set near the top of make_datacube.py:
+```
+length_of_slit_on_sky = 15.0 #Length of the slit on the sky, in arcseconds, depends on the telescope IGRINS was on, here it is set for McDonald
+```
+
+The reference slit which is the geometric "zero point" for the entire datacube.  You set the reference pointing information near the top of make_datacube.py:
+```
+ra = 83.83205 #RA of center of reference slit pointing in decimal degrees
+dec = -5.42417 #Dec of center of reference slit pointing in decimal degrees
+reference_pointing_date = 20141125  #Night of pointing where the center of the slit is used to determine the RA and Dec. for the astrometry
+reference_pointing_frameno = 120  #Frame number of pointing where center of the slit is used to determine the RA and Dec for the astrometry
+```
+The variables _reference_pointing_date_ and _reference_pointing_frameno_ refer to the night and frame number of the reference slit respectively.  The reference slit will be a frame listed in the input file.  The RA and Dec. refer to the right ascension and declination in J2000 coordinates (in decimal degrees) of the center of the reference slit.  The rest of the vital information for the reference slit (such as the PA) is stored in the input file datacube_demo_input.dat:
+```
+20161230	85	45.0	0.0	0.0	7.0	99	99	5.515	5.500	1.0	0.0	H2_demo.dat	10.0	-	1
+```
+Here, it is the 3rd, 4th, and 5th columns that matter for the geometry.  The first column is the position angle (PA) of the IGRINS slit, which is measured in degrees from the north rotated towards the east.  The default PA for the IGRINS slit is 90 degrees or east-west.  In the demo here, it is 45 degrees for the reference slit.  The 4th and 5th columns represent the shift in x and y from the center of the reference slit in units of arcseconds.  These shifts can be in fractions of an arcseconds, and the datacube building code will round to the nearest whole pixel.  The example above has the x and y shift set to 0 since we are starting from the center of the reference slit.  The x direction is always perpendicular to the reference slit and positive to the right of the slit from the perspective where the top of the slit is oriented up.  The y direction is always parallel to the reference slit and positive in the direction towards the top of the reference slit.  The orientation of the x,y axes depends on the PA of the reference slit.  This can be a bit confusing but is illustrated in the following figures:
+
+
 
 ***
 # Datacube flux calbiration

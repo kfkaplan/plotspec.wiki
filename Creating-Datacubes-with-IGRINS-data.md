@@ -1,21 +1,21 @@
 Written by Kyle Kaplan April 24, 2018
 
-Previous versions of this code have major issues which should be now addressed with the latest version.  If you have any questions or encounter issues please contact Kyle Kaplan (kfkaplan@email.arizona.edu) for help.
+Previous versions of this code had major issues which are now fixed in the latest version.  If you have any questions or encounter issues please contact Kyle Kaplan (kfkaplan@email.arizona.edu) for help.
 
 ***
 # Introduction
 
-Using the datacube building code, IGRINS observations of extended emission line objects (i.e. nebulae) with slightly different positions can be combined into single flux calibrated 3D datacubes reminiscent of the channel maps frequently used in radio and sub-mm astronomy.
+Using the datacube building code, IGRINS slit-scans of extended emission line objects (i.e. nebulae) can be combined into a single flux calibrated 3D datacube reminiscent of the channel maps used in radio and sub-mm astronomy.  Given the proper astrometry, these datacubes allow the exploration of spatially resolved emission line flux ratios and can be combined with data from other instruments.
 
 ***
 # Install
 
-The datacube code relies on the plotspec.py python library for processing IGRINS emission line data.  Download the latest version of the code and datacube building demo from:
+The datacube code relies on the plotspec.py python library which is designed to process 2D IGRINS emission line data.  Download the latest version of plotspec along with the datacube building demo from:
 https://github.com/kfkaplan/plotspec
 
-Plotspec and the datacube code are designed to run in python 2.7.  It is recommended that you run the code in an Anaconda python environment.  Other python setups might work but people have had issues in the past with other python environments.  
+Plotspec and the datacube code are designed to run in python 2.7.  Anaconda (https://anaconda.org) is the recommended python environment.  Other python setups might work but people have had issues in the past with other setups.  
 
-The code requires following python library dependencies:
+The code requires following python libraries:
 * astropy (usually comes with anaconda)
 * bottleneck (you probably need to install)
 * pylab (usually comes with python)
@@ -56,25 +56,25 @@ cosmic_s2n_min = 2.5 #Minimum S/N needed to flag a pixel as a cosmic ray
 The datacube building code consists of the following files:
 
 * **datacube_demo.py**  
-  Script for creating and processing a datacube.  It loads the datacube making library into memory, builds the datacube, and is where the user specifies what fits files to save.
+  Script for creating and processing the datacube.  It loads the datacube making library into memory, builds the datacube, and saves the output fits files specified by the user.
 * **make_datacube.py**  
-  Python datacube making library.  Imported by datacube_demo.py.  User sets important variables at top of library.
+  Python datacube making library.  Imported by datacube_demo.py.  User sets important variables at top of the library.
 * **demo_datacube_input.dat**  
-  Text input file specifying all the details for the IGRINS observation slits that will be used to construct the datacube.
+  Text input file specifying all the details for the individual IGRINS observations that make up the slit-scan that will be combined to create the datacube.
 * **plotspec.py**  
   Python library imported by make_datacube.py that has the various classes and definitions used to analyze 2D  IGRINS data.
 
 ***
 # Datacube geometry
 
-The geometry is vitally important to understand in order to properly construct the datacube. The geometry determines how to combine the IGRINS slits into the cube, and ensures correct FITS header astrometry.
+The geometry of the datacube is the transformation between the xy spaxel coordinates of the datacube into angular coordinates on the sky.  It comes up in how you set up the positions for the multiple slits from the slit-scan and in the final astrometry calculated and stored in the FITS header.
 
-The datacube plate scale is calculated by dividing the IGRINS slit length in arcseconds by the number of vertical (y direction) pixels found in the 2D spectra outputted by the pipeline.  The IGRINS slit length depends on the telescope the instrument was on, and is set near the top of make_datacube.py:
+The datacube plate scale is calculated by dividing the IGRINS slit length in arcseconds by the number of vertical (y direction) pixels found in the 2D spectra outputted by the pipeline.  The IGRINS slit length depends on the telescope the instrument was on (14.8, 9.3, and 4.9 arcseconds on McDonald, DCT, or Gemini South respectively)  and is set near the top of make_datacube.py.  The code will automatically scale the slit width to match the slit length:
 ```
 length_of_slit_on_sky = 15.0 #Length of the slit on the sky, in arcseconds, depends on the telescope IGRINS was on, here it is set for McDonald
 ```
 
-The reference slit which is the geometric "zero point" for the entire datacube.  You set the reference pointing information near the top of make_datacube.py:
+The reference is is the geometric "zero point" for the datacube, and its information is set near the top of make_datacube.py:
 ```
 ra = 83.83205 #RA of center of reference slit pointing in decimal degrees
 dec = -5.42417 #Dec of center of reference slit pointing in decimal degrees

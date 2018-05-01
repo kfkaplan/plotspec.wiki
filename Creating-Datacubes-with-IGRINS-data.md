@@ -87,8 +87,7 @@ The variables _reference_pointing_date_ and _reference_pointing_frameno_ refer t
 ```
 Here, it is the 3rd, 4th, and 5th columns that matter for the geometry.  The first column is the position angle (PA) of the IGRINS slit, which is measured in degrees from the north rotated towards the east.  The default PA for the IGRINS slit is 90 degrees or east-west.  In the demo here, it is 45 degrees for the reference slit.  The 4th and 5th columns represent the shift in x and y from the center of the reference slit in units of arcseconds.  These shifts can be in fractions of an arcseconds, and the datacube building code will round to the nearest whole pixel.  The example above has the x and y shift set to 0 since we are starting from the center of the reference slit.  The x direction is always perpendicular to the reference slit and positive to the right of the slit from the perspective where the top of the slit is oriented up.  The y direction is always parallel to the reference slit and positive in the direction towards the top of the reference slit.  The orientation of the x,y axes depends on the PA of the reference slit.  This can be a bit confusing but is illustrated in the following figures:
 
-
-
+[[https://github.com/kfkaplan/plotspec/master/wiki_images/orientation_table_cardinal_fixed.png]]
 ***
 # Datacube flux calbiration
 

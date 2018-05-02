@@ -120,8 +120,33 @@ In the demo example here, the IGRINS slit is 1 arcsec wide on the 2.7 m telescop
 ***
 # Telluric Correction and Relative Flux Calibration With A0V Standard Stars
 
-Getting scientific results from datacubes relies upon accurate emission line flux ratios, which require a good correction for the telluric absorption lines and good relative flux calibration across the entire wavelength range observed by IGRINS (H & K bands 1.45-2.45 µm).  We have chosen to use A0V stars as standards for IGRINS because they have a well known continuum shape, broad H I absorption lines, and weak metal lines in the near-IR.
-For the telluric correction and relative flux calibration of individual IGRINS slits, we follow techniques similar to those used by Spextool ([Vacca et al. 2003](http://adsabs.harvard.edu/abs/2003PASP..115..389V), http://irtfweb.ifa.hawaii.edu/~spex).  We start by assuming every A0V star has a continuum shape similar to that of Vega and construct a synthetic A0V spectrum from the 
+Getting scientific results from datacubes relies upon accurate emission line flux ratios, which require a good correction for the telluric absorption lines and good relative flux calibration across the entire wavelength range observed by IGRINS (H & K bands 1.45-2.45 µm).  We have chosen to use A0V stars as standards for IGRINS because they have a well known continuum shape, broad H I absorption lines, and weak metal lines in the near-IR.  The standard star for a given slit in the slit-scan should have been observed at a similar airmass and in similar atmospheric conditions as the science data.
+
+For the telluric correction and relative flux calibration of individual IGRINS slits, we follow techniques similar to those used by Spextool ([Vacca et al. 2003](http://adsabs.harvard.edu/abs/2003PASP..115..389V), http://irtfweb.ifa.hawaii.edu/~spex).  These techniques are exactly the same as those followed for ordinary plotspec (non-datacube building) scripts.  We start by assuming every A0V star has a continuum shape similar to that of Vega and construct a synthetic A0V spectrum by modifying the model Vega spectrum vegallpr25.50000resam5 by R. Kurucz (http://kurucz.havard.edu/stars.html).  We artificially redden the model Vega spectrum to match the V and B magnitudes of the A0V standard star, and then scale and broaden the stellar H I absorption lines in the model to match the lines observed in the A0V standard star spectrum.  We divide the IGRINS spectrum by this synthetic modified Vega spectrum to derive the ratio of counts-to-flux at each wavelength which simultaneously gives the relative flux calibration and corrects telluric absorption.
+
+To ensure the modified model Vega spectrum matches the observed A0V standard star for each IGRINS slit in the slit-scan, some information needs to be updated in the input file _datacube_demo_input.dat_:
+
+```
+20141125	120	135.0	0.0	0.0	3.0	126	118	6.410	6.412	0.85	1.0	H2_demo.dat	8.0	-	1
+20161230	85	45.0	0.0	0.0	7.0	99	99	5.515	5.500	1.0	0.0	H2_demo.dat	10.0	-	1
+20141125	119	135.0	-1.0	0.0	1.0	126	118	6.410	6.412	0.85	1.0	H2_demo.dat	8.0	-	1
+20141125	123	135.0	-2.0	0.0	1.0	126	118	6.410	6.412	0.85	1.0	H2_demo.dat	8.0	-	1
+20141125	121	135.0	1.0	0.0	1.0	126	118	6.410	6.412	0.85	1.0	H2_demo.dat	8.0	-	1
+20141125	125	135.0	2.0	0.0	1.0	126	118	6.410	6.412	0.85	1.0	H2_demo.dat	8.0	-	1
+20141125	133	135.0	3.0	0.0	1.0	126	118	6.410	6.412	0.85	1.0	H2_demo.dat	8.0	-	1
+```
+
+Modify the following columns in the input file:
+*  **Column 7**  
+  Specifies the frame number of the A0V standard star observed in the same night as the science observation for this slit.  It is fine if multiple slit positions from the same night can share the same standard star provided the airmass and atmospheric conditions are the same for all slit positions.
+*  **Column 9**  
+  Specifies the V magnitude of the A0V standard star to account for any reddening in its spectrum.  The V magnitude can easily be looked up in SIMBAD (http://simbad.u-strasbg.fr/simbad/).
+*  **Column 10**  
+  Same as column 9 but specifies the B magnitude.
+*  **Column 11**  
+  Scale of the H I  absorption lines in the A0V standard star vs. the model Vega spectrum.  Larger numbers mean deeper H I lines.  Smaller numbers mean shallower H I lines.  The default value = 1.0 which is equal to the scale of the Vega H I lines.
+*  **Column 12**  
+  Gaussian smoothing of the H I absorption lines in the model Vega spectrum to fit the broadening of the H I lines in the A0V standard star spectrum.  Larger numbers mean more smoothing and broader H I lines.  Smaller numbers mean less smoothing and narrower H I lines.  The default value = 0.0 which matches the (narrow) H I lines found in the model Vega spectrum.
 
 
 

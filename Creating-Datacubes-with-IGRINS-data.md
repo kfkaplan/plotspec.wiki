@@ -67,8 +67,9 @@ The datacube building code consists of the following files:
 ***
 # Datacube geometry
 
-The geometry of the datacube is the transformation between the xy spaxel coordinates of the datacube to angular coordinates on the sky.  Knowing the geometry is important because it show how you must set up the positions for the slit-scan observations and sets the final astrometry calculated and stored in the FITS header.
+The geometry of the datacube is the transformation between the xy spaxel coordinates of the datacube to angular coordinates on the sky.  Knowing the geometry is important because it allows you to properly set up the position of each slit in the datacube  and sets the final astrometry calculated and stored in the FITS header.
 
+The datacube consists of a set of spaxels with coordinates x, y, and velocity where the x and y coordinates have units of arcseconds.  Each pixel is a square on the sky with dimensions that are fraction of an arcsecond determined by the plate scale.
 The datacube plate scale is calculated by dividing the IGRINS slit length in arcseconds by the number of vertical (y direction) pixels found in the 2D spectra outputted by the pipeline.  The IGRINS slit length depends on the telescope the instrument was on (14.8, 9.3, and 4.9 arcseconds on McDonald, DCT, or Gemini South respectively)  and is set near the top of make_datacube.py.  The code will automatically scale the slit width  to match the slit length (a ratio of 1/15):
 ```
 length_of_slit_on_sky = 15.0 #Length of the slit on the sky, in arcseconds, depends on the telescope IGRINS was on, here it is set for McDonald
@@ -116,11 +117,11 @@ In the demo example here, the IGRINS slit is 1 arcsec wide on the 2.7 m telescop
 <img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/slit_scan_cardinal_fixed.png"  width="40%">
 <img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/slit_scan_xy_fixed.png"  width="50%">
 
-There is theoretically no limit to how many slits can be combined into one large datacube, beyond computing power and memory.  Larger cubes take longer to make and eat up large amounts of RAM.  The code is designed for functionality, and has not been been optimized for performance.  If you plan to construct large datacubes, a fast computer with plenty of RAM is highly recommended.
-
 ***
 # Telluric Correction and Relative Flux Calibration With A0V Standard Stars
 
+Getting scientific results from datacubes relies upon accurate emission line flux ratios, which require a good correction for the telluric absorption lines and good relative flux calibration across the entire wavelength range observed by IGRINS (H & K bands 1.45-2.45 µm).  We have chosen to use A0V stars as standards for IGRINS because they have a well known continuum shape, broad H I absorption lines, and weak metal lines in the near-IR.
+For the telluric correction and relative flux calibration of individual IGRINS slits, we follow techniques similar to those used by Spextool ([Vacca et al. 2003](http://adsabs.harvard.edu/abs/2003PASP..115..389V), http://irtfweb.ifa.hawaii.edu/~spex).  We start by assuming every A0V star has a continuum shape similar to that of Vega and construct a synthetic A0V spectrum from the 
 
 
 

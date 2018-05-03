@@ -121,17 +121,17 @@ In the demo example here, the IGRINS slit is 1 arcsec wide on the 2.7 m telescop
 <img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/slit_scan_cardinal_fixed.png"  width="40%">
 <img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/slit_scan_xy_fixed.png"  width="50%">
 
-To see how well the H I lines in the modified Vega spectrum fits the A0V standard star spectrum, set the variable _save_checks_ at the top of _make_datacube.py_ to _True_:
 
-`save_checks = True #Save pdfs of the output of each pointing (used for checking flux calibration, ect.)
-`
-For every slit in the slit-scan listed in the input file, setting _save_checks = True_ will create a file called _check_flux_calib.pdf_ in the _YYYYYY_ directory, the path of which is set at the top of _zzzzzz.py_:
 
 
 ***
 # Telluric Correction and Relative Flux Calibration With A0V Standard Stars
 
+To see how well the H I lines in the modified Vega spectrum fits the A0V standard star spectrum, set the variable _save_checks_ at the top of _make_datacube.py_ to _True_:
 
+`save_checks = True #Save pdfs of the output of each pointing (used for checking flux calibration, ect.)
+`
+For every slit in the slit-scan listed in the input file, setting _save_checks = True_ will create a file called _check_flux_calib_NIGHT#_FRAME#.pdf_ inside a directory named after the datacube (set at the top of _make_datacube.py_ under _ which itself is situated inside the _save_path_ directory which is set at the top of _plotspec.py_:
 
 
 ***

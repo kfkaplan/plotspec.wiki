@@ -159,7 +159,7 @@ To see how well the H I lines in the modified Vega spectrum fits the A0V standar
 ```
 save_checks = True #Save pdfs of the output of each pointing (used for checking flux calibration, ect.)
 ```
-For every slit in the slit-scan listed in the input file, setting _save_checks = True_ will create a file called _check_flux_calib_NIGHT#_FRAME#.pdf_ inside a directory named after the datacube (set at the top of _make_datacube.py_ under _ which itself is situated inside the _save_path_ directory which is set at the top of _plotspec.py_:
+For every slit in the slit-scan listed in the input file, setting _save_checks = True_ will create a file called _check_flux_calib_NIGHT_FRAME.pdf_ inside a directory named after the datacube (set at the top of _make_datacube.py_ under _ which itself is situated inside the _save_path_ directory which is set at the top of _plotspec.py_:
 
 Each  _check_flux_calib_NIGHT_FRAME.pdf_  displays the following on the first page.
 

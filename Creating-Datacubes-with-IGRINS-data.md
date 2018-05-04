@@ -161,6 +161,12 @@ To see how well the H I lines in the modified Vega spectrum fits the A0V standar
 `
 For every slit in the slit-scan listed in the input file, setting _save_checks = True_ will create a file called _check_flux_calib_NIGHT#_FRAME#.pdf_ inside a directory named after the datacube (set at the top of _make_datacube.py_ under _ which itself is situated inside the _save_path_ directory which is set at the top of _plotspec.py_:
 
+Each _check_flux_calib_NIGHT#_FRAME#.pdf_ displays the following on the first page.
+
+<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/check_flux_calib_page1.jpg"  width="90%">
+
+
+This is a zoom in on four Brackett in the A0V standard star spectrum.  The grey line is the non-blaze corrected IGIRNS spectrum of the A0V star.  Here the blaze curves for the individual IGRINS orders are quite evident.  The narrow absorption features in the spectrum are the telluric absorption lines.  The black line is the same spectrum as the grey line but with the H I lines from the modified Vega spectrum divided out.  The blue lines are the "expected" continuum flux for the A0V star determined by fitting and averaging the what the pipeline thinks is the continuum + blaze in adjacent orders.  The goal here is to properly adjust the variables for fitting the Vega model to the A0V standard star spectrum until the continuum in the black line matches as best as can be the blue line which is what the pipeline thinks the continuum should be.
 
 ***
 # Datacube flux calibration

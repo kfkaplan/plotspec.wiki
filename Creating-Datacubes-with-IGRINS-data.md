@@ -156,17 +156,24 @@ Scale of the H I absorption lines in the A0V standard star vs. the model Vega sp
 Gaussian smoothing of the H I absorption lines in the model Vega spectrum to fit the broadening of the H I lines in the A0V standard star spectrum. Larger numbers mean more smoothing and broader H I lines. Smaller numbers mean less smoothing and narrower H I lines. The default value = 0.0 which matches the (narrow) H I lines found in the model Vega spectrum.
 
 To see how well the H I lines in the modified Vega spectrum fits the A0V standard star spectrum, set the variable _save_checks_ at the top of _make_datacube.py_ to _True_:
-
-`save_checks = True #Save pdfs of the output of each pointing (used for checking flux calibration, ect.)
-`
+```
+save_checks = True #Save pdfs of the output of each pointing (used for checking flux calibration, ect.)
+```
 For every slit in the slit-scan listed in the input file, setting _save_checks = True_ will create a file called _check_flux_calib_NIGHT#_FRAME#.pdf_ inside a directory named after the datacube (set at the top of _make_datacube.py_ under _ which itself is situated inside the _save_path_ directory which is set at the top of _plotspec.py_:
 
-Each _check_flux_calib_NIGHT#_FRAME#.pdf_ displays the following on the first page.
+Each  _check_flux_calib_NIGHT_FRAME.pdf_  displays the following on the first page.
 
-<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/check_flux_calib_page1.jpg"  width="90%">
+<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/check_flux_calib_page1.jpg"  width="100%">
 
+This is a zoom in of four Brackett H I absorption lines in the A0V standard star spectrum.  The grey colored plot-line is the non-blaze corrected IGIRNS spectrum of the A0V star.  Here the blaze curves for the individual IGRINS orders are quite evident.  The narrow absorption features (much more narrow than the H I lines) are the telluric absorption lines.  The black plot-line is the same spectrum as the grey line but with the H I lines from the modified Vega spectrum divided out.  The blue plot-lines are the "estimated" continuum flux for the A0V star determined by fitting and averaging the what the pipeline thinks is the continuum and blaze function found in adjacent orders.  The goal here is to properly adjust the depth and broadening of the H I lines (columns 11 and 12 in the input file) to best fit the H I lines in the Vega model to the actual A0V standard star spectrum.  The better the fit, the closer the black plot-line matches as close as possible to the blue plot-line.
 
-This is a zoom in on four Brackett in the A0V standard star spectrum.  The grey line is the non-blaze corrected IGIRNS spectrum of the A0V star.  Here the blaze curves for the individual IGRINS orders are quite evident.  The narrow absorption features in the spectrum are the telluric absorption lines.  The black line is the same spectrum as the grey line but with the H I lines from the modified Vega spectrum divided out.  The blue lines are the "expected" continuum flux for the A0V star determined by fitting and averaging the what the pipeline thinks is the continuum + blaze in adjacent orders.  The goal here is to properly adjust the variables for fitting the Vega model to the A0V standard star spectrum until the continuum in the black line matches as best as can be the blue line which is what the pipeline thinks the continuum should be.
+The second page of _check_flux_calib_NIGHT_FRAME.pdf_ looks like this:
+
+<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/check_flux_calib_page2.jpg"  width="100%">
+
+This page shows the unmodified model Vega spectrum as the dashed blue plot-line, and the model continuum artificially reddened to match the A0V standard star as the solid black plot-line.  There is nothing that really needs adjusting in the input file for this, since the A0V standard's B and V magnitudes (columns 9 and 10 in the input file) are easily obtained from SIMBAD.
+
+You will want to iterate a few times, modifying columns 11 and 12 in the input file and checking each slit pointing's _check_flux_calib_NIGHT_FRAME.pdf_ file to best fit the Vega model's H I absorption lines to the actual A0V standard star's spectrum to get the best telluric correction and relative flux calibration.  For multiple slits observed in the same night, you usually only need to do this for one A0V star which can be shared among multiple slits, but you will need separate standards for slits observed on different nights, or if the atmospheric conditions or airmass change significantly in a single night.
 
 ***
 # Datacube flux calibration

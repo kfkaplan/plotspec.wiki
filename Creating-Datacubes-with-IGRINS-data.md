@@ -176,6 +176,40 @@ This page shows the unmodified model Vega spectrum as the dashed blue plot-line,
 You will want to iterate a few times, modifying columns 11 and 12 in the input file and checking each slit pointing's _check_flux_calib_NIGHT_FRAME.pdf_ file to best fit the Vega model's H I absorption lines to the actual A0V standard star's spectrum to get the best telluric correction and relative flux calibration.  For multiple slits observed in the same night, you usually only need to do this for one A0V star which can be shared among multiple slits, but you will need separate standards for slits observed on different nights, or if the atmospheric conditions or airmass change significantly in a single night.
 
 ***
+# Wavelength Solution, Velocities, and Data Structure
+
+The actual structure of the datacube consists of three axes: RA, Dec., and velocity with the RA and Dec. stored in J2000 FK5 coordinates and the velocity stored in km/s.  The "datacube" actually consists of multiple cubes, one for each spectral line, which could be thought of as a fourth axis.  The datacube code will output 3D cubes in this structure or images collapsed along the velocity axis for any chosen spectral line.
+
+In order to build the datacube, the spectral lines you want to use for the cube must be specified in a line list.  You typically want to keep your line list limited only to the spectral lines you need as more lines will increase the computational resources necessary to build the cube.  Spectral line lists are stored in the _line_lists_ directory as _.dat_ files which consist of two tab separated columns like the following example:
+```
+1.5884880	H I 4-14
+2.12183	H2 1-0 S(1)
+2.166120	H I 4-7
+2.1986	[Kr III]
+2.2865	[Se IV]
+```
+The first column is the wavelength of the line in µm and the second column is a short text label which is used in the datacube building code to identify that individual line.  Information about the spectral lines for each slit is specified in the following columns in the datacube input file:
+*  **Column 13**  
+  Name of the spectral line list to use.
+*  **Column 14**  
+  Shift in velocity (in km/s) for all spectral lines for each slit.  This is where you enter the barycentric velocity correction.
+*  **Column 15**  
+  Here you can specify a file that shits the velocity of each individual spectral line.  Normally you don't want to do this so just leave this column as a dash, but it can be used to correct for imperfect wavelength solutions or other abnormalities.
+
+In order to calculate velocities, the wavelength solution must be known.  Set column #8 in the input file to match the frame number for the wavelength solution you want to use for each slit in the slit-scan.  The wavelength solution can be calculated from the telluric lines in an A0V standard star spectrum, the OH emission lines in a sky spectrum, or even the ThAr arclamp for older data when IGRINS had its calibration unit installed.  In practice, the best wavelength solutions seem to be obtained when first "registering the sky" using OH sky lines from a sky spectrum, and then using that as an initial guess to then calculate the wavelength solution from telluric absorption lines in the A0V standard star spectrum.  Typically blocks of slits observed in the same night will use the same wavelength solution.
+
+The datacube building code takes the wavelength solution and linearly interpolates the 2D spectrum for each spectral line in each slit from position-wavelength space to position-velocity space.  Typically, the range in velocities is set to +/- 100 km/s with a resolution of 1 km/s per spaxel.  This can be adjusted at the top of _make_datacube.py_ with the following variables:
+```
+velocity_range = 100.0 #Set range of velocity axis in datacube
+velocity_res = 1.0 #Set size of pixel in velocity space
+```
+Increasing the size of the velocity range or making the velocity resolution finer will proportionally increase the computational time and memory requirements to run the code and the disk space taken up by the resulting fits files.
+
+For an individual slit, interpolation for a spectral line from wavelength to velocity space looks like the following example of the 1-0 S(1) molecular hydrogen line seen in the Orion Bar where the position is the spatial axis along the IGRINS slit and the velocity is the specified velocity range that the spectral line is linearly interpolated to:
+<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/pv-example.png"  width="75%">
+The above example can be thought of as a slice of the datacube consisting of this single slit.
+
+***
 # Datacube flux calibration
 
 ***

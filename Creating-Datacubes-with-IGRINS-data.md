@@ -206,11 +206,34 @@ velocity_res = 1.0 #Set size of pixel in velocity space
 Increasing the size of the velocity range or making the velocity resolution finer will proportionally increase the computational time and memory requirements to run the code and the disk space taken up by the resulting fits files.
 
 For an individual slit, interpolation for a spectral line from wavelength to velocity space looks like the following example of the 1-0 S(1) molecular hydrogen line seen in the Orion Bar where the position is the spatial axis along the IGRINS slit and the velocity is the specified velocity range that the spectral line is linearly interpolated to:
+
 <img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/pv-example.png"  width="75%">
+
 The above example can be thought of as a slice of the datacube consisting of this single slit.
 
 ***
 # Datacube flux calibration
+
+Good science with a datacube requires the spatially resolved emission line flux ratios to vary smoothly across the entire cube, properly reflecting the actual spatially resolved flux ratios from the observed object in the sky.  Spatially overlapping slits in a datacube must also be properly averaged, and overlapping slits can increase the signal-to-noise for the spaxels in the overlap region.  The throughput of the atmosphere, telescope, and instrument is never exactly the same from observation to observation with slightly varying airmass and atmospheric conditions, especially with passing clouds, for each slit in a slit-scan.   Slits from different nights could have widely varying throughput from night to night.  Even exposure times can vary.  The solution to these problem is to carefully construct the datacube in such a way that the relative flux between every slit in the cube i scaled to match the other slits as they are placed into the cube one after another.  We are not talking about the relative flux calibration between different wavelengths which is explained above using A0V standard stars, but this is the relative flux calibration between all the different slits in a single datacube.
+
+Even if you assume the throughput for each slit in the cube is identical, you must account for any variation in exposure times from slit to slit.  This is set in the following column in the input file:
+
+* **Column 6**  
+  Here you set the relative exposure time between each slit in the datacube.  If all exposure times are identical, set = 1.0.  If a slit has double the exposure time, set to 2.0.  If a slit has half the exposure time, set to 0.5.  The datacube building code will then scale the flux in each slit by the inverse of the number placed in this column.  It is also possible to use this scaling to manually flux calibrate the slits, if you don't want to do it automatically.
+
+To use the automatic flux calibration you must set _flux_calibrate_ at the top of _make_datacube.py_ to True:
+```
+flux_calibrate = True #Turn on or off relative flux calibration
+```
+
+The flux calibration between all the slits in the datacube is done by summing up the flux in a specific emission line and then scaling the flux of that line for a slit being placed into the datacube to match the flux of previously placed spaxels in the cube.
+The emission line should be bright enough that is observed in all the slits across the entire spatial extent of the datacube.  The emission line ideally should also be free of telluric absorption and other possible sources of contamination.  A range of velocities needs to be specified over which the chosen line will be summed over.  A signal-to-noise threshold must also be specified, below which spaxels will not be used in the scaling of the fluxes.
+All this is set with the following variables at the top of _make_datacube.py:
+```
+flux_calibration_line = '1-0 S(1)' #Name of emission line to use for flux calibration, should be something bright!
+flux_calibration_velocity_range = 10.0 #Range of velocities to collapse for flux calibration in +/- km/s
+flux_calibration_s2n_thresh = 3.0 #Threshold for pixel S/N to be used for flux calibration
+```
 
 ***
 # Set various parameters in make_datacube.py

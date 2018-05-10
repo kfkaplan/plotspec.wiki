@@ -214,7 +214,7 @@ The above example can be thought of as a slice of the datacube consisting of thi
 ***
 # Datacube flux calibration
 
-Good science with a datacube requires the spatially resolved emission line flux ratios to vary smoothly across the entire cube, properly reflecting the actual spatially resolved flux ratios from the observed object in the sky.  Spatially overlapping slits in a datacube must also be properly averaged, and overlapping slits can increase the signal-to-noise for the spaxels in the overlap region.  The throughput of the atmosphere, telescope, and instrument is never exactly the same from observation to observation with slightly varying airmass and atmospheric conditions, especially with passing clouds, for each slit in a slit-scan.   Slits from different nights could have widely varying throughput from night to night.  Even exposure times can vary.  The solution to these problem is to carefully construct the datacube in such a way that the relative flux between every slit in the cube i scaled to match the other slits as they are placed into the cube one after another.  We are not talking about the relative flux calibration between different wavelengths which is explained above using A0V standard stars, but this is the relative flux calibration between all the different slits in a single datacube.
+Good science with a datacube requires the spatially resolved emission line flux ratios to vary smoothly across the entire cube, properly reflecting the actual spatially resolved flux ratios from the observed object in the sky.  The throughput of the atmosphere, telescope, and instrument is never exactly the same from observation to observation with slightly varying airmass and atmospheric conditions, especially with passing clouds, for each slit in a slit-scan.   Slits from different nights could have widely varying throughput from night to night.  Even exposure times can vary.  The solution to these problems is to carefully construct the datacube in such a way that the relative flux between every slit in the cube is scaled to match the other slits as they are placed into the cube one after another.  We are not talking about the relative flux calibration between different wavelengths which is explained above using A0V standard stars, but this is the relative flux calibration between all the different slits in a single datacube.
 
 Even if you assume the throughput for each slit in the cube is identical, you must account for any variation in exposure times from slit to slit.  This is set in the following column in the input file:
 
@@ -225,6 +225,7 @@ To use the automatic flux calibration you must set _flux_calibrate_ at the top o
 ```
 flux_calibrate = True #Turn on or off relative flux calibration
 ```
+If no flux calibration is done, overlapping slits are still averaged together to maximize the signal-to-noise.
 
 The flux calibration between all the slits in the datacube is done by summing up the flux in a specific emission line and then scaling the flux of that line for a slit being placed into the datacube to match the flux of previously placed spaxels in the cube.
 The emission line should be bright enough that is observed in all the slits across the entire spatial extent of the datacube.  The emission line ideally should also be free of telluric absorption and other possible sources of contamination.  A range of velocities needs to be specified over which the chosen line will be summed over.  A signal-to-noise threshold must also be specified, below which spaxels will not be used in the scaling of the fluxes.
@@ -234,6 +235,28 @@ flux_calibration_line = '1-0 S(1)' #Name of emission line to use for flux calibr
 flux_calibration_velocity_range = 10.0 #Range of velocities to collapse for flux calibration in +/- km/s
 flux_calibration_s2n_thresh = 3.0 #Threshold for pixel S/N to be used for flux calibration
 ```
+
+We will start by discussing placing a single slit-scan into a datacube and flux calibrating the second slit against the first.  We will discuss more complicated configurations and the use of blocks later.  The first slit listed in the input file is placed into the datacube.  This slit serves as the basis for the next that the next slit is calibrated to.  The first slit should have a high S/N for the chosen flux calibration line and be in a position such that the following slits will overlap the first slit in position on the sky.  A good choice for the first slit is one that is positioned perpendicular to the other slits in the slit-scan.  Before the second slit is placed into the datacube, it must be flux calibrated to match the first slit that is already in the cube.  The code will find spatially overlapping spaxels above the set S/N threshold and sums the fluxes for the designed flux calibration emission line in those spaxels for slit 1 in the datacube and slit 2 that is being placed into the cube.  The ratio of the summed fluxes between the slit 1 already inside the cube and slit 2 outside the cube is then used to scale the flux of everything in slit 2 to match the flux of the overlapping spaxels from slit 1.  Subsequent slits are placed into the cube and their flux is calibrated against previously placed slits in the cube following the order the slits are listed in the input file.  In this way a relative flux calibrated datacube is built up for a single slit scan.  You must be mindful of the order you list the slits in the input file.  Extra overlapping slits can be placed into the cube once some of the cube is already built up.  Series of partially overlapping slits can be flux calibrated in this way.
+
+[DISPLAY IMAGE with a single slit, two slits, a slit scan, and a staggered but overlapping slit scan]
+
+
+Sets of slits can be organized into groups or **blocks**.  Each block is treated as it's own mini-datacube and the slits within a block are flux calibrated against each other independent of the slits in other blocks.  Once all blocks are individually flux calibrated, the blocks themselves are placed into the datacube in order of their block numbers and flux calibrated against each other in the order they are numbered, similar to how individual slits are flux calibrated as they are placed into the datacube.  Blocks are a useful way to combine multiple overlapping slit-scans (even those taken on differnet nights).
+
+[Display image example showing two blocks and then also showing the orion BN/KL slit scans]
+
+To turn on using blocks for the flux calibration, set the _use_blocks_ variable at the top of _make_datacube.py_ to True.  Set it to False to not use blocks:
+```
+use_blocks = False #Use blocks for flux calibration (set in input file)?  If not using blocks, turn it off here to speed up datacube building
+```
+Note that using blocks is more processor and memory intensive so if you are not using them, set _use_blocks_ to False to speed up the datacube building code.
+
+The block each slit belongs to is specified in the input file in the following column:
+
+*  **Column 16**  
+  Block each individual slit belongs to for doing flux calibrations.  All the slits in a single block are flux calibrated against each other in the order listed in the input file, and then the blocks themselves are flux calibrated against one another in the order of block number.   If there are no separate blocks, you usually just leave the block number equal to 1 in this column.
+
+It is possible to get creative with how you do your flux calibration.  Be mindful of the slit order and block numbers and make sure there is a enough S/N in overlapping spaxels to achieve a good relative flux calibration across the entire datacube.
 
 ***
 # Set various parameters in make_datacube.py

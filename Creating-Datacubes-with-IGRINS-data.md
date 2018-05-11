@@ -96,11 +96,11 @@ The positive y direction always points towards the top of the long axis of the r
 
 From the perspective that the cardinal directions on the sky are fixed, the orientation of the xy pixel coordinates depend on the PA of the reference slit as follows:
 
-<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/orientation_table_cardinal_fixed.png"  width="90%">
+<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/orientation_table_cardinal_fixed.png"  width="90%" align="center">
 
 From the perspective that the xy pixel coordinates of the datacube are fixed and the reference slit is centered at 0,0 with the slit top oriented upwards, the orientaiton of the cardinal directions on the sky depend on PA as follows:
 
-<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/orientation_table_xy_fixed.png"  width="90%">
+<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/orientation_table_xy_fixed.png"  width="90%" align="center">
 
 After the orientation of the reference slit is set up, the rest of the slit positions in the slit-scan are specified relative to the reference slit in the input file _datacube_demo_input.dat_:
 
@@ -118,8 +118,8 @@ For now we will focus on the first five columns of the input file, and discuss t
 
 In the demo example here, the IGRINS slit is 1 arcsec wide on the 2.7 m telescope at McDonald Observatory and each slit in the scan is directly next to the previous one.  The reference slit is at a PA of 135 degrees and is parallel to all the other slits, except one.  Most of the the other slits have a PA of 135 degrees, and are offset from the reference slit in the x direction by up to 3 arcseconds.  A single slit is rotated 90 degrees from the reference slit to a PA of 90 degrees and is centered at x,y = 0,0.  This perpendicular slit is for flux calibrating all the other slits in the scan to each other (the relative flux calibration process is discussed later).  The datacube building code will dynamically size the x,y pixel grid so all the slits in the scan fit on it.  The figures below show the geometry of the datacube specified in the demo: 
 
-<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/slit_scan_cardinal_fixed.png"  width="40%">
-<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/slit_scan_xy_fixed.png"  width="50%">
+<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/slit_scan_cardinal_fixed.png"  width="40%" align="center">
+<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/slit_scan_xy_fixed.png"  width="50%" align="center">
 
 
 
@@ -163,13 +163,13 @@ For every slit in the slit-scan listed in the input file, setting _save_checks =
 
 Each  _check_flux_calib_NIGHT_FRAME.pdf_  displays the following on the first page.
 
-<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/check_flux_calib_page1.jpg"  width="100%">
+<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/check_flux_calib_page1.jpg"  width="100%" align="center">
 
 This is a zoom in of four Brackett H I absorption lines in the A0V standard star spectrum.  The grey colored plot-line is the non-blaze corrected IGIRNS spectrum of the A0V star.  Here the blaze curves for the individual IGRINS orders are quite evident.  The narrow absorption features (much more narrow than the H I lines) are the telluric absorption lines.  The black plot-line is the same spectrum as the grey line but with the H I lines from the modified Vega spectrum divided out.  The blue plot-lines are the "estimated" continuum flux for the A0V star determined by fitting and averaging the what the pipeline thinks is the continuum and blaze function found in adjacent orders.  The goal here is to properly adjust the depth and broadening of the H I lines (columns 11 and 12 in the input file) to best fit the H I lines in the Vega model to the actual A0V standard star spectrum.  The better the fit, the closer the black plot-line matches as close as possible to the blue plot-line.
 
 The second page of _check_flux_calib_NIGHT_FRAME.pdf_ looks like this:
 
-<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/check_flux_calib_page2.jpg"  width="100%">
+<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/check_flux_calib_page2.jpg"  width="100%" align="center">
 
 This page shows the unmodified model Vega spectrum as the dashed blue plot-line, and the model continuum artificially reddened to match the A0V standard star as the solid black plot-line.  There is nothing that really needs adjusting in the input file for this, since the A0V standard's B and V magnitudes (columns 9 and 10 in the input file) are easily obtained from SIMBAD.
 
@@ -207,7 +207,7 @@ Increasing the size of the velocity range or making the velocity resolution fine
 
 For an individual slit, interpolation for a spectral line from wavelength to velocity space looks like the following example of the 1-0 S(1) molecular hydrogen line seen in the Orion Bar where the position is the spatial axis along the IGRINS slit and the velocity is the specified velocity range that the spectral line is linearly interpolated to:
 
-<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/pv-example.png"  width="75%">
+<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/pv-example.png"  width="75%" align="center">
 
 The above example can be thought of as a slice of the datacube consisting of this single slit.
 
@@ -236,14 +236,18 @@ flux_calibration_velocity_range = 10.0 #Range of velocities to collapse for flux
 flux_calibration_s2n_thresh = 3.0 #Threshold for pixel S/N to be used for flux calibration
 ```
 
-We will start by discussing placing a single slit-scan into a datacube and flux calibrating the second slit against the first.  We will discuss more complicated configurations and the use of blocks later.  The first slit listed in the input file is placed into the datacube.  This slit serves as the basis for the next that the next slit is calibrated to.  The first slit should have a high S/N for the chosen flux calibration line and be in a position such that the following slits will overlap the first slit in position on the sky.  A good choice for the first slit is one that is positioned perpendicular to the other slits in the slit-scan.  Before the second slit is placed into the datacube, it must be flux calibrated to match the first slit that is already in the cube.  The code will find spatially overlapping spaxels above the set S/N threshold and sums the fluxes for the designed flux calibration emission line in those spaxels for slit 1 in the datacube and slit 2 that is being placed into the cube.  The ratio of the summed fluxes between the slit 1 already inside the cube and slit 2 outside the cube is then used to scale the flux of everything in slit 2 to match the flux of the overlapping spaxels from slit 1.  Subsequent slits are placed into the cube and their flux is calibrated against previously placed slits in the cube following the order the slits are listed in the input file.  In this way a relative flux calibrated datacube is built up for a single slit scan.  You must be mindful of the order you list the slits in the input file.  Extra overlapping slits can be placed into the cube once some of the cube is already built up.  Series of partially overlapping slits can be flux calibrated in this way.
+We will start by discussing placing a single slit-scan into a datacube and flux calibrating Slit 2 against Slit 1.  We will discuss more complicated configurations and the use of blocks later.  Slit 1 is the first slit listed in the input file, and is the first one placed into the datacube.  Slit 1 serves as the basis for Slit 2 to be flux calibrated to match.  Slit 1 should have a high S/N for the flux calibration line and be positioned so that Slit 2 and other subsequent slits spatially overlap with Slit 1.  A good choice for the Slit 1 position and PA is centered and perpendicular to the other slits in the slit-scan.  Slit 2 is the next slit, after Slit 1, listed in the input file.  Before Slit 2 is placed into the datacube, it must be flux calibrated to match Slit 1.  The code finds all spatially overlapping spaxels above the set S/N threshold.  The flux in the overlapping spaxels is summed for the chosen flux calibration emission line for both Slit 1 and Slit 2.  The ratio of the summed fluxes is then used to scale the flux of all spaxels for all emission lines Slit 2 to match the flux of the overlapping spaxels in Slit 1.  Slit 3, and all subsequent slits, are then placed into the cube and flux calibrated against previously placed slits following the order that the slits are listed in the input file.  In this way, a relative flux calibrated datacube is built up for a single slit scan.  You must be mindful of the order you list the slits in the input file.
 
-[DISPLAY IMAGE with a single slit, two slits, a slit scan, and a staggered but overlapping slit scan]
+<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/fluxcal_1.png"  width="15%" align="center">
+<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/fluxcal_2.png"  width="30%" align="center">
+<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/fluxcal_3.png"  width="35%" align="center">
+<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/fluxcal_4.png"  width="18%" align="center">
 
 
-Sets of slits can be organized into groups or **blocks**.  Each block is treated as it's own mini-datacube and the slits within a block are flux calibrated against each other independent of the slits in other blocks.  Once all blocks are individually flux calibrated, the blocks themselves are placed into the datacube in order of their block numbers and flux calibrated against each other in the order they are numbered, similar to how individual slits are flux calibrated as they are placed into the datacube.  Blocks are a useful way to combine multiple overlapping slit-scans (even those taken on differnet nights).
 
-[Display image example showing two blocks and then also showing the orion BN/KL slit scans]
+Sets of slits can be organized into groups or **blocks**.  Each block is treated as it's own mini-datacube and the slits within a block are flux calibrated against each other independent of the slits in other blocks.  Once all blocks are individually flux calibrated, the blocks themselves are placed into the datacube in order of their block numbers, and flux calibrated against each other in the order they are numbered, similar to how the individual slits are flux calibrated.  Blocks are a useful way to combine multiple overlapping slit-scans (even those taken on different nights), as seen in the diagram below.  In this way multiple slit-scans can be combined to create large datacubes.
+
+<img src="https://github.com/kfkaplan/plotspec/raw/master/wiki_images/fluxcal_5.png"  width="100%" align="center">
 
 To turn on using blocks for the flux calibration, set the _use_blocks_ variable at the top of _make_datacube.py_ to True.  Set it to False to not use blocks:
 ```
@@ -251,12 +255,12 @@ use_blocks = False #Use blocks for flux calibration (set in input file)?  If not
 ```
 Note that using blocks is more processor and memory intensive so if you are not using them, set _use_blocks_ to False to speed up the datacube building code.
 
-The block each slit belongs to is specified in the input file in the following column:
+The block number each slit belongs to is specified in the column 16 of the input file:
 
 *  **Column 16**  
-  Block each individual slit belongs to for doing flux calibrations.  All the slits in a single block are flux calibrated against each other in the order listed in the input file, and then the blocks themselves are flux calibrated against one another in the order of block number.   If there are no separate blocks, you usually just leave the block number equal to 1 in this column.
+  Flux calibration block number that each slit belongs to.  All the slits in a single block are flux calibrated against each other in the order listed in the input file, and then the blocks themselves are flux calibrated against one another in the order of their block numbers.   If there are no separate blocks, you usually just leave the block number equal to 1 in this column.
 
-It is possible to get creative with how you do your flux calibration.  Be mindful of the slit order and block numbers and make sure there is a enough S/N in overlapping spaxels to achieve a good relative flux calibration across the entire datacube.
+It is possible to get creative with how you place slits into the datacube to do your flux calibration.  Be mindful of the slit order and block numbers and make sure there is a enough S/N in overlapping spaxels to achieve a good relative flux calibration across the entire datacube.
 
 ***
 # Set various parameters in make_datacube.py

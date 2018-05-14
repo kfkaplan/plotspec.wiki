@@ -305,6 +305,20 @@ An arbitrary number of cubes or 2D images can be outputted in this way, especial
 python demo_datacube.py
 ```
 
+=== Extra Settings ===
+
+Below are descriptions of extra settings that can be found near the top of ''make_datacube.py''.
+
+Apply continuum subtraction to the 2D spectrum for each slit.  Useful to remove continuum sources such as stars or background scattered light contaminating the emission lines.  The continuum is fit and subtracted with a 2D running median filter along the wavelength axis of each slit.
+```
+subtract_continuum = False #Turn on or off continuum subtraction
+```
+
+Fill nan pixels along the 2D spectrum of each slit.  Useful for filling holes created by masked bad pixels or cosmic rays along the velocity axis of the datacubes.  The nan valued pixels are replaced by the median of nearby pixels along the wavelength axis of a slit's 2D spectrum.
+```
+fill_nans = True #Turn on or off filling nans
+```
+
 == Quick Reference ==
 
 === Set various parameters in make_datacube.py ===

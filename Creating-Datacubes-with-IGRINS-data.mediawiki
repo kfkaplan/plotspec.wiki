@@ -190,7 +190,7 @@ The first column is the wavelength of the line in µm and the second column is a
 ;'''Column 14'''
 :Shift in velocity (in km/s) for all spectral lines for each slit.  This is the barycentric velocity correction.
 ;'''Column 15'''
-:Specifies a file that shits the velocity of each individual spectral line.  Normally this is not required so leave this column as a dash, but it can be used to correct for imperfect wavelength solutions or other abnormalities.
+:Specifies a file that shifts the velocity of each individual spectral line.  Normally this is not required so leave this column as a dash, but it can be used to correct for imperfect wavelength solutions or other abnormalities.
 
 In order to calculate velocities, the wavelength solution must be known.  In the input file:
 ;'''Column 8'''

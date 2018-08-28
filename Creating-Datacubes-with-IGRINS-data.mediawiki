@@ -56,6 +56,12 @@ A note about code performance:
 
 There is theoretically no limit to how many IGRINS slits can be combined into one large datacube, beyond computing power and memory.  Larger cubes take longer to make and eat up large amounts of RAM.  The code is designed for functionality, and is not optimized for performance.  If you plan to construct large datacubes, a fast computer with plenty of RAM and harddrive space is highly recommended.
 
+=== Working Example ===
+
+If you would like to see how the datacube building code works and how to install and run it, you can download a working example of the datacube building code created by Heeyoung Oh (hyoh@utexas.edu) here:
+https://drive.google.com/drive/folders/1W5Up2Rzn05WhuDOdt4c1gYulJyQPEvxZ?usp=sharing
+
+Please refer to the enclosed readme file for details.
 
 === Parts of the datacube building code ===
 

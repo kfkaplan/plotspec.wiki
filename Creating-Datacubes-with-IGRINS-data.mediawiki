@@ -1,6 +1,6 @@
 Written by Kyle Kaplan April 24, 2018
 
-Previous versions of this code had major issues which are now fixed in the latest version.  If you have any questions or encounter issues please contact Kyle Kaplan (kfkaplan@email.arizona.edu).
+Previous versions of this code had major issues which are now fixed in the latest version.  If you have any questions or encounter issues please contact Kyle Kaplan (kkaplan@usra.edu).
 
 __TOC__
 

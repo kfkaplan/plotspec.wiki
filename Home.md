@@ -1,4 +1,4 @@
-## WARNING:  The current form of these instructions are mostly old and out of date.  If you are planning on using it to learn how to run plotspec, please contact Kyle Kaplan (kfkaplan@email.arizona.edu)
+## WARNING:  The current form of these instructions are mostly old and out of date.  If you are planning on installing plotspec or need help, please contact Kyle Kaplan (kfkaplan@usra.edu)
 
 # plotspec
 Python code for analyzing reduced 1D and 2D IGRINS spectra

@@ -6,7 +6,7 @@ Python code for analyzing reduced 1D and 2D IGRINS spectra
 plotspec.py is a python library for viewing and analyzing 1D and 2D spectra for spatially resolved extended objects (ie. nebulae) outputted by the IGRINS Pipeline (PLP) https://github.com/igrins/plp/wiki.
 Plotspec includes the built in ability to build datacubes from slit scans of extended objects.
 
-This code is actively being developed so please send all questions and bug reports to kfkaplan@email.arizona.edu. If you work with IGRINS spectra of extended objects, use this code, and would like to contribute to the development of this code, let me know and I can add you to the github repository.
+This code is actively being developed so please send all questions and bug reports to kkaplan@usra.edu. If you work with IGRINS spectra of extended objects, use this code, and would like to contribute to the development of this code, let me know and I can add you to the github repository.
 
 * [Requirements](#requirements)
 * [Installing](#installing)

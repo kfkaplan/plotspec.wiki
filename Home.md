@@ -4,8 +4,8 @@ Plotspec includes the built in ability to build datacubes from slit scans of ext
 
 This code is actively being developed so please send all questions and bug reports to kkaplan@usra.edu. If you work with IGRINS spectra of extended objects, use this code, and would like to contribute to the development of this code, let me know and I can add you to the github repository.
 
-* [Requirements](https://github.com/kfkaplan/plotspec/wiki/Creating-Datacubes-with-IGRINS-data)
-* [Installing]Link goes here(Requirements)
+* [Requirements](Requirements)
+* [Installation]Link goes here
 * [Creating Datacubes with IGRINS data](Creating-Datacubes-with-IGRINS-data)
 
 
@@ -15,20 +15,7 @@ This code is actively being developed so please send all questions and bug repor
 * [Installing](#installing)
 * [Classes and Methods](#Classes and methods for scripting)
 
-# Requirements
 
-* DS9 (version 7.2 or later) for displaying 2D spectra.
-* XPA for scripting DS9.
-* Python (version 2.7).  It is highly recommended to use Anaconda (https://www.anaconda.com/download/) to install python and manage your python libraries.
-* The following python libraries which can be installed and updated via conda, pip, macports, etc.
-  * Astropy (http://www.astropy.org/)
-  * Pyregion (https://pyregion.readthedocs.io/en/latest/)
-  * Pylab (http://wiki.scipy.org/PyLab)
-  * Scipy (http://www.scipy.org/)
-  * Numpy (http://www.numpy.org)
-  * Bottleneck (http://berkeleyanalytics.com/bottleneck/) - Not required, but highly reccomended.  Set of fast numerical functions, greatly speeds up the code at various places
-  
-# Installing
 You can clone this github repo or download a zip file of plotspec here: (https://github.com/kfkaplan/plotspec/archive/master.zip).
 Once you have made a copy of the code, place it in your favorite directory.  Once the code has been copied to your computer
 open up plotspec.py and modify the following global variables near the top of the code to match your setup:

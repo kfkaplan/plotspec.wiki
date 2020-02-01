@@ -1,7 +1,7 @@
 ### Download
 
 You can either:
-* Clone this github repo:  <code>git clone git@github.com:kfkaplan/plotspec.git</code> 
+* Clone this github repo:  `git clone git@github.com:kfkaplan/plotspec.git`
 * Download a zip file of the plotspec repo: https://github.com/kfkaplan/plotspec/archive/master.zip
 
 ### Install
@@ -21,7 +21,7 @@ Once the code has been copied to your computer open up plotspec.py in a text edi
 * **block** - Number of pixels used in the window (or block) for the running median smoothing filter for continuum subtraction or normalization, currently set to 750 but you can modify if you wish to tweak the continuum subtraction or smoothing done inside plotspec.
 * You can ignore the cosmic ray global variables unless you want to try the (experimental) cosmic ray removal routine.  Use at own risk.
 
-### Modify global variables in plotpsec.py
+### Modify global variables in h2.py
 
 Open up h2.py in a text editor and modify the following global variables near the top of the code to match your setup:
 

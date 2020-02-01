@@ -1,12 +1,15 @@
-## WARNING:  The current form of these instructions are mostly old and out of date.  If you are planning on installing plotspec or need help, please contact Kyle Kaplan (kfkaplan@usra.edu)
-
 # plotspec
-Python code for analyzing reduced 1D and 2D IGRINS spectra
-
-plotspec.py is a python library for viewing and analyzing 1D and 2D spectra for spatially resolved extended objects (ie. nebulae) outputted by the IGRINS Pipeline (PLP) https://github.com/igrins/plp/wiki.
+Plotspec is a python library for analyzing 1D and 2D spectra for spatially resolved extended objects (ie. nebulae) outputted by the IGRINS Pipeline (PLP) https://github.com/igrins/plp/wiki.
 Plotspec includes the built in ability to build datacubes from slit scans of extended objects.
 
 This code is actively being developed so please send all questions and bug reports to kkaplan@usra.edu. If you work with IGRINS spectra of extended objects, use this code, and would like to contribute to the development of this code, let me know and I can add you to the github repository.
+
+* [Requirements]Link goes here
+* [Installing]Link goes here
+* [Creating Datacubes with IGRINS data]https://github.com/kfkaplan/plotspec/wiki/Creating-Datacubes-with-IGRINS-data
+
+
+# Everything below here is old and will soon be deleted
 
 * [Requirements](#requirements)
 * [Installing](#installing)

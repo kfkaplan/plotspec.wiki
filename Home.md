@@ -4,8 +4,7 @@ Plotspec includes the built in ability to build datacubes from slit scans of ext
 
 This code is actively being developed so please send all questions and bug reports to kkaplan@usra.edu. If you work with IGRINS spectra of extended objects, use this code, and would like to contribute to the development of this code, let me know and I can add you to the github repository.
 
-* [Requirements](Requirements)
-* [Installation](Installing-and-Setting-Up-Plotspec)
+* [Installation and Set Up](Installing-and-Setting-Up-Plotspec)
 * [Run Demo]TO DO
 * [Creating Datacubes with IGRINS data](Creating-Datacubes-with-IGRINS-data)
 
